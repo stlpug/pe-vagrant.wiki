@@ -1,5 +1,4 @@
 # razor
-
 This wiki will document and explain the razor repo, and how to get started using it to play around with razor.
 
 ### branch content
@@ -112,6 +111,32 @@ Click on the newly created Razor Node Group, and setup a rule to match the newly
 ![](http://www.kristianreese.com/stlpug/wiki/screen03.png)
 ![](http://www.kristianreese.com/stlpug/wiki/screen04.png)
 
+#### OPTIONAL
+---
+To see an end to end demo of deploying a CentOS Linux server that deploys apache, follow the same steps as above to create an apache Node Group:
+
+1. Click Nodes
+1. Click Classification
+1. Click the `Add group...` hyperlink
+1. Set the `Parent name` to `Production environment`
+1. Set the `Group name` to `Apache` (or whatever name you want to give it)
+1. Set the `Environment` to `production`
+1. Leave the `Environment group` checkbox un-selected
+1. Add option Description if your heart desires
+1. Click the `Add` button
+
+Click on the newly created Apache Node Group, and setup a rule to match `fqdn ~ apache`:
+
+1. Rules tab.  Fact `fqdn` ~ `apache`
+1. Classes tab. Type `profile::apache` and click the `Add class` button
+1. Click the Commit button at the bottom right of the console screen
+![](http://www.kristianreese.com/stlpug/wiki/apache_node_group.png)
+
+---
+#### END OPTIONAL
+
+
+### Deploy Razor Server
 Now puppet is ready to deploy the razor server!  vagrant ssh into razor and conduct a puppet run.
 
 ```
@@ -179,3 +204,39 @@ The box should pxe boot and obtain an IP via DHCP from the razor server.  The ra
 The machine will sit at the microkernel for up to 15 seconds while it runs facter, and sends facts about the hardware back to the razor server.  The razor server will match a policy based on these facts and image accordingly.  In this example, it matches the centos policy thus razor kickstarts this machine to be a CentOS 6 box.
 ![](http://www.kristianreese.com/stlpug/wiki/screen07.png)
 ![](http://www.kristianreese.com/stlpug/wiki/screen08.png)
+
+If you created an Apache node group, launch a browser and hit the web page!  You can obtain the IP of the apache machine by using the razor cli to query the facts of the node!
+
+```
+STLPUG razor ~ # razor nodes
+From https://razor.stlpug.com:8151/api/collections/nodes:
+
++-------+-------------------+---------+---------+----------------+
+| name  | dhcp_mac          | tags    | policy  | metadata count |
++-------+-------------------+---------+---------+----------------+
+| node5 | 08:00:27:41:1f:6f | centos6 | centos6 | 1              |
++-------+-------------------+---------+---------+----------------+
+
+Query an entry by including its name, e.g. `razor nodes node5`
+
+STLPUG razor ~ # razor nodes node5
+From https://razor.stlpug.com:8151/api/collections/nodes/node5:
+
+          name: node5
+      dhcp_mac: 08:00:27:41:1f:6f
+         state: 
+                     installed: centos6
+                  installed_at: 2016-12-07T16:47:15-06:00
+                         stage: boot_local
+        policy: centos6
+  last_checkin: 2016-12-07T16:40:33-06:00
+      metadata: 
+                  ip: 10.10.10.227
+          tags: centos6
+
+Query additional details via: `razor nodes node5 [facts, hw_info, log, metadata, policy, state, tags]`
+
+STLPUG razor ~ # 
+```
+
+![](http://www.kristianreese.com/stlpug/wiki/deployed.png)
