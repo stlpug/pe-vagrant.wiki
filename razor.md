@@ -99,12 +99,18 @@ This will simply deploy a CentOS 6 linux OS.  To make it a razor server, you'll 
 1. Add option Description if your heart desires
 1. Click the `Add` button
 
+![](http://www.kristianreese.com/stlpug/wiki/screen01.png)
+![](http://www.kristianreese.com/stlpug/wiki/screen02.png)
+
 Click on the newly created Razor Node Group, and setup a rule to match the newly deployed razor server, and assign the pe_razor class as follows:
 
 1. Rules tab.  Fact `fqdn` = `razor.stlpug.com`
 1. Classes tab. Type `pe_razor` and click the `Add class` button
 1. Set the `enable_windows_smb` = `true` and `protect_new_nodes` = `false`
 1. Click the Commit button at the bottom right of the console screen
+
+![](http://www.kristianreese.com/stlpug/wiki/screen03.png)
+![](http://www.kristianreese.com/stlpug/wiki/screen04.png)
 
 Now puppet is ready to deploy the razor server!  vagrant ssh into razor and conduct a puppet run.
 
@@ -122,3 +128,54 @@ $ vagrant ssh razor
 STLPUG razor ~ # /vagrant/files/bootstrap.sh
 ```
 
+# PXE Boot / DEMO Time
+
+Now that the puppetmaster has built the razor server, and the bootstrap has kicked off, it's time to deploy / demo the installation of Linux, Windows, and ESXi.
+
+Note that the timeout is expected as this is just a shell box.  We won't be able to vagrant ssh into this machine, we are simply leveraging vagrant to create the box, set the boot order, and turn it on to mimic the automated process of creating a virtual machine.
+
+```
+➜  pe-vagrant git:(razor) vagrant up razornode-linux
+Bringing machine 'razornode-linux' up with 'virtualbox' provider...
+==> razornode-linux: Importing base box 'stlpug/dummy-linux'...
+==> razornode-linux: Matching MAC address for NAT networking...
+==> razornode-linux: Setting the name of the VM: razornode-linux
+==> razornode-linux: Fixed port collision for 22 => 2222. Now on port 2201.
+==> razornode-linux: Clearing any previously set network interfaces...
+==> razornode-linux: Preparing network interfaces based on configuration...
+    razornode-linux: Adapter 1: nat
+==> razornode-linux: Forwarding ports...
+    razornode-linux: 22 (guest) => 2201 (host) (adapter 1)
+==> razornode-linux: Running 'pre-boot' VM customizations...
+==> razornode-linux: Booting VM...
+==> razornode-linux: Waiting for machine to boot. This may take a few minutes...
+    razornode-linux: SSH address: 127.0.0.1:22
+    razornode-linux: SSH username: vagrant
+    razornode-linux: SSH auth method: private key
+    razornode-linux: Warning: Authentication failure. Retrying...
+Timed out while waiting for the machine to boot. This means that
+Vagrant was unable to communicate with the guest machine within
+the configured ("config.vm.boot_timeout" value) time period.
+
+If you look above, you should be able to see the error(s) that
+Vagrant had when attempting to connect to the machine. These errors
+are usually good hints as to what may be wrong.
+
+If you're using a custom box, make sure that networking is properly
+working and you're able to connect to the machine. It is a common
+problem that networking isn't setup properly in these boxes.
+Verify that authentication configurations are also setup properly,
+as well.
+
+If the box appears to be booting properly, you may want to increase
+the timeout ("config.vm.boot_timeout") value.
+➜  pe-vagrant git:(razor) 
+```
+
+The box should pxe boot and obtain an IP via DHCP from the razor server.  The razor server will detect this machine as new, and boot the microkernel:
+![](http://www.kristianreese.com/stlpug/wiki/screen05.png)
+![](http://www.kristianreese.com/stlpug/wiki/screen06.png)
+
+The machine will sit at the microkernel for up to 15 seconds while it runs facter, and sends facts about the hardware back to the razor server.  The razor server will match a policy based on these facts and image accordingly.  In this example, it matches the centos policy thus razor kickstarts this machine to be a CentOS 6 box.
+![](http://www.kristianreese.com/stlpug/wiki/screen07.png)
+![](http://www.kristianreese.com/stlpug/wiki/screen08.png)
