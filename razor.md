@@ -160,6 +160,15 @@ STLPUG razor ~ # /vagrant/files/bootstrap.sh
 
 Now that the puppetmaster has built the razor server, and the bootstrap has kicked off, it's time to deploy / demo the installation of Linux, Windows, and ESXi.
 
+**Side Note**: Be aware that the ESXi and Windows deployments may result in the following message when PXE booting
+
+`FATAL: INT18: BOOT FAILURE`
+
+This is a known issue that has to do with the 'Enable I/O APIC Extended Feature option'.
+![](http://www.kristianreese.com/stlpug/wiki/ioapic.png)
+
+Simply power off the VM, and turn it back on.  It will proceed normally.
+
 Note that the timeout is expected as this is just a shell box.  We won't be able to vagrant ssh into this machine, we are simply leveraging vagrant to create the box, set the boot order, and turn it on to mimic the automated process of creating a virtual machine.
 
 ```
