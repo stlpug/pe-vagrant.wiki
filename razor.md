@@ -36,7 +36,10 @@ This project is known to work with:
 
 Clone stlpug/pe-vagrant
 
-`$ git clone https://github.com/stlpug/pe-vagrant.git`
+```
+$ git clone https://github.com/stlpug/pe-vagrant.git
+$ git checkout razor
+```
 
 `vagrant status` will quickly show systems ready for build
 
