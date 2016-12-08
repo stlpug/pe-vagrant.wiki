@@ -1,5 +1,5 @@
 # razor
-This wiki will document and explain the razor repo, and how to get started using it to play around with razor.
+This wiki will document and explain the [razor repo](https://github.com/stlpug/pe-vagrant/tree/razor), and how to get started using it to play around with razor.
 
 ### branch content
 * `files`
