@@ -164,12 +164,14 @@ Now that the puppetmaster has built the razor server, and the bootstrap has kick
 
 `FATAL: INT18: BOOT FAILURE`
 
-This is a known issue that has to do with the 'Enable I/O APIC Extended Feature option'.
+This is a known issue that has to do with the 'Enable I/O APIC' Extended Feature option.
 ![](http://www.kristianreese.com/stlpug/wiki/ioapic.png)
 
 Simply power off the VM, and turn it back on.  It will proceed normally.
 
-Note that the timeout is expected as this is just a shell box.  We won't be able to vagrant ssh into this machine, we are simply leveraging vagrant to create the box, set the boot order, and turn it on to mimic the automated process of creating a virtual machine.
+This issue will not occur for the linux demo as this 'Enable I/O APIC' feature is disabled for that particular deployment.
+
+While booting the raznornode-linux box, note that the timeout is expected as this is just a shell box.  We won't be able to vagrant ssh into this machine, we are simply leveraging vagrant to create the box, set the boot order, and turn it on to mimic the automated process of creating a virtual machine.  Do not fear the red output! 😄 
 
 ```
 ➜  pe-vagrant git:(razor) vagrant up razornode-linux
